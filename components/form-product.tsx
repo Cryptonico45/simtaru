@@ -52,8 +52,9 @@ export default function ProductForm() {
                                     <select
                                         id="category"
                                         className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 appearance-none bg-white"
+                                        defaultValue=""
                                     >
-                                        <option value="" disabled selected>Select a category</option>
+                                        <option value="" disabled>Select a category</option>
                                         {Category.map(p => (
                                             <option key={p} value={p}>{p}</option>
                                         ))}
@@ -100,65 +101,65 @@ export default function ProductForm() {
                     <div className="flex flex-col gap-4">
                         <div className="grid grid-cols-4 items-center gap-4">
                             <Label htmlFor="features" className="col-span-1 text-base font-medium self-start">
-                                   Features :
+                                Features :
                             </Label>
                             <div className="col-span-3 grid grid-cols-2 gap-4">
-                                    <div className="flex flex-col gap-3">
-                                        <div className="flex items-center gap-3">
-                                                <Checkbox id="OSM" checked={selectedFeatures["OSM"]} onCheckedChange={(c) => handleToggleFeature("OSM", Boolean (c))} />
-                                                <Label htmlFor="OSM">OSM Basemap</Label>
-                                        </div>
-
-                                        <div className="flex items-center gap-3">
-                                                <Checkbox id="Google" checked={selectedFeatures["Google"]} onCheckedChange={(c) => handleToggleFeature("Google", Boolean(c))} />
-                                                <Label htmlFor="Google">Google Basemap</Label>
-                                        </div>
-
-                                        {selectedFeatures["Google"] && (
-                                            <div className="ml-6 flex flex-col gap-3">
-                                                {googleSubFeatures.map((g) => (
-                                                    <div key={g} className="flex items-center gap-3">
-                                                        <Checkbox id={g} checked={!!selectedFeatures[g]} onCheckedChange={(c) => handleToggleFeature(g, Boolean(c))} />
-                                                        <Label htmlFor={g}>{g}</Label>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        )}
-
-                                        <div className="flex items-center gap-3">
-                                                <Checkbox id="Vector Basemap" checked={selectedFeatures["Vector Basemap"]} onCheckedChange={(c) => handleToggleFeature("Vector Basemap", Boolean (c))} />
-                                                <Label htmlFor="Vector Basemap">Vector Basemap</Label>
-                                        </div>
-                                        <div className="flex items-center gap-3">
-                                                <Checkbox id="VectorThematic" checked={selectedFeatures["VectorThematic"]} onCheckedChange={(c) => handleToggleFeature("VectorThematic", Boolean(c))} />
-                                                <Label htmlFor="VectorThematic">Vector Thematic</Label>
-                                        </div>
-                                        <div className="flex items-center gap-3">
-                                                <Checkbox id="VectorPlan" />
-                                                <Label htmlFor="VectorPlan">Vector Plan</Label>
-                                        </div>
-
-                                        <div className="flex items-center gap-3">
-                                                <Checkbox id="PDFMapPrinting" />
-                                                <Label htmlFor="PDFMapPrinting">PDF Map Printing</Label>
-                                        </div>
+                                <div className="flex flex-col gap-3">
+                                    <div className="flex items-center gap-3">
+                                        <Checkbox id="OSM" checked={selectedFeatures["OSM"]} onCheckedChange={(c) => handleToggleFeature("OSM", Boolean(c))} />
+                                        <Label htmlFor="OSM">OSM Basemap</Label>
                                     </div>
-                                    <div className="flex flex-col gap-3">
-                                        <div className="flex items-center gap-3">
-                                                <Checkbox id="Public Mobile App" />
-                                                <Label htmlFor="Public Mobile App">Public Mobile App</Label>
-                                        </div>
-                                        <div className="flex items-center gap-3">
-                                                <Checkbox id="Surveyor Mobile App" />
-                                                <Label htmlFor="Surveyor Mobile App">Surveyor Mobile App</Label>
-                                        </div>
-                                        <div className="flex items-center gap-3">
-                                                <Checkbox id="API Documentation" />
-                                                <Label htmlFor="API Documentation">API Documentation</Label>
-                                        </div>
+
+                                    <div className="flex items-center gap-3">
+                                        <Checkbox id="Google" checked={selectedFeatures["Google"]} onCheckedChange={(c) => handleToggleFeature("Google", Boolean(c))} />
+                                        <Label htmlFor="Google">Google Basemap</Label>
                                     </div>
+
+                                    {selectedFeatures["Google"] && (
+                                        <div className="ml-6 flex flex-col gap-3">
+                                            {googleSubFeatures.map((g) => (
+                                                <div key={g} className="flex items-center gap-3">
+                                                    <Checkbox id={g} checked={!!selectedFeatures[g]} onCheckedChange={(c) => handleToggleFeature(g, Boolean(c))} />
+                                                    <Label htmlFor={g}>{g}</Label>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+
+                                    <div className="flex items-center gap-3">
+                                        <Checkbox id="Vector Basemap" checked={selectedFeatures["Vector Basemap"]} onCheckedChange={(c) => handleToggleFeature("Vector Basemap", Boolean(c))} />
+                                        <Label htmlFor="Vector Basemap">Vector Basemap</Label>
+                                    </div>
+                                    <div className="flex items-center gap-3">
+                                        <Checkbox id="VectorThematic" checked={selectedFeatures["VectorThematic"]} onCheckedChange={(c) => handleToggleFeature("VectorThematic", Boolean(c))} />
+                                        <Label htmlFor="VectorThematic">Vector Thematic</Label>
+                                    </div>
+                                    <div className="flex items-center gap-3">
+                                        <Checkbox id="VectorPlan" />
+                                        <Label htmlFor="VectorPlan">Vector Plan</Label>
+                                    </div>
+
+                                    <div className="flex items-center gap-3">
+                                        <Checkbox id="PDFMapPrinting" />
+                                        <Label htmlFor="PDFMapPrinting">PDF Map Printing</Label>
+                                    </div>
+                                </div>
+                                <div className="flex flex-col gap-3">
+                                    <div className="flex items-center gap-3">
+                                        <Checkbox id="Public Mobile App" />
+                                        <Label htmlFor="Public Mobile App">Public Mobile App</Label>
+                                    </div>
+                                    <div className="flex items-center gap-3">
+                                        <Checkbox id="Surveyor Mobile App" />
+                                        <Label htmlFor="Surveyor Mobile App">Surveyor Mobile App</Label>
+                                    </div>
+                                    <div className="flex items-center gap-3">
+                                        <Checkbox id="API Documentation" />
+                                        <Label htmlFor="API Documentation">API Documentation</Label>
+                                    </div>
+                                </div>
                             </div>
-                        </div>     
+                        </div>
                     </div>
                 </div>
 

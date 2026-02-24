@@ -15,11 +15,10 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
-import { version } from "os";
 
 export default function Page() {
   const sampleTableData = [
-    { id: 1, uid: "001", name: "Chart", grade: "Province", version: "100"},
+    { id: 1, uid: "001", name: "Chart", grade: "Province", version: "100" },
     { id: 2, uid: "002", name: "Metric", grade: "Regency", version: "50" },
   ]
 

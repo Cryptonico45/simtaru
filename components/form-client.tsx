@@ -86,9 +86,10 @@ export default function ClientForm() {
                                 <div className="col-span-3 relative">
                                     <select
                                         id="product"
+                                        defaultValue=""
                                         className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 appearance-none bg-white"
                                     >
-                                        <option value="" disabled selected>Select a product</option>
+                                        <option value="" disabled>Select a product</option>
                                         {PRODUCTS.map(p => (
                                             <option key={p} value={p}>{p}</option>
                                         ))}
@@ -139,7 +140,7 @@ export default function ClientForm() {
                                                     value={selectedProvince}
                                                     onChange={(e) => handleProvinceChange(e.target.value)}
                                                 >
-                                                    <option value="" disabled selected>Drop-down Provinsi</option>
+                                                    <option value="" disabled>Drop-down Provinsi</option>
                                                     {PROVINCES.map(p => (
                                                         <option key={p} value={p}>{p}</option>
                                                     ))}
@@ -178,7 +179,7 @@ export default function ClientForm() {
                                                     value={selectedProvince}
                                                     onChange={(e) => handleProvinceChange(e.target.value)}
                                                 >
-                                                    <option value="" disabled selected>Drop-down Provinsi</option>
+                                                    <option value="" disabled>Drop-down Provinsi</option>
                                                     {PROVINCES.map(p => (
                                                         <option key={p} value={p}>{p}</option>
                                                     ))}
@@ -198,7 +199,7 @@ export default function ClientForm() {
                                                     onChange={(e) => setSelectedRegency(e.target.value)}
                                                     disabled={!selectedProvince}
                                                 >
-                                                    <option value="" disabled selected>Drop-down Kabupaten / Kota</option>
+                                                    <option value="" disabled>Drop-down Kabupaten / Kota</option>
                                                     {selectedProvince && REGION_DATA[selectedProvince]?.map(r => (
                                                         <option key={r} value={r}>{r}</option>
                                                     ))}
